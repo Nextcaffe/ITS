@@ -34,12 +34,15 @@
 expense-tracker/
 ├── README.md
 ├── requirements.txt
-├── src/
-│   ├── app.py
-│   ├── logic.py
-│   └── templates/
-│       └── index.html
-└── .gitignore
+├── .gitignore
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+└── src/
+    ├── app.py
+    ├── logic.py
+    └── templates/
+        └── index.html
 ```
 
 ## Статус реализации
@@ -99,3 +102,11 @@ python app.py
 curl http://127.0.0.1:5000/health
 # ожидаемый ответ: {"status":"ok"}
 ```
+
+## CI (автоматические проверки)
+При каждом Pull Request и при push в `main` автоматически запускается workflow `.github/workflows/ci.yml`, который:
+- устанавливает зависимости проекта
+- проверяет, что код компилируется (`py_compile`)
+- запускает линтер `ruff` на папке `src/`
+
+Запускать CI вручную не нужно — он стартует сам и результат виден прямо в Pull Request.
