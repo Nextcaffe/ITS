@@ -28,3 +28,13 @@ jobs:
 
       - name: Run lint (ruff)
         run: ruff check src/
+
+      - name: Build Docker image
+        run: docker build -t expense-tracker .
+
+      - name: Run container smoke check
+        run: |
+          docker run -d -p 5000:5000 --name app expense-tracker
+          sleep 3
+          curl -f http://localhost:5000/health
+          docker stop app
